@@ -1,0 +1,16 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "orc-optimizer"
+version = "0.1.0"
+description = "Orc and Unfolded Muon for PyTorch convolution weights"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+dependencies = ["torch>=2.8"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/orc"]
