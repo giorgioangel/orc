@@ -12,13 +12,14 @@ Install with `pip install .`. Both optimizers support ordinary and transposed 1D
 import torch
 from orc import Orc, UnfoldedMuon
 
-spatial_options = dict(lr=0.1, momentum=0.95, target=0.2)  # Starting values for tuning
+spatial_options = dict(lr=0.1, momentum=0.95, target=0.2, weight_decay=0.0)
 spatial = Orc.from_model(model, dc_gain=1.0, **spatial_options)
 # For UnfoldedMuon: spatial = UnfoldedMuon.from_model(model, **spatial_options)
 weights = {id(p) for group in spatial.param_groups for p in group["params"]}
 aux = torch.optim.AdamW(
     (p for p in model.parameters() if p.requires_grad and id(p) not in weights),
     lr=1e-3,
+    weight_decay=0.01,
 )
 
 spatial.zero_grad(set_to_none=True)
